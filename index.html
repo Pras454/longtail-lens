@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LongTail Lens — Solana token risk screener</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Long Tail · CoinGecko API × Solana</p>
+      <h1>LongTail Lens</h1>
+      <p class="sub">Paste a Solana mint. Get a fast risk read that pairs CoinGecko market data with live Solana mint-account facts — mint authority, freeze authority, supply and decimals — before you trust a long-tail token.</p>
+      <p class="credit">Data by CoinGecko API</p>
+    </header>
+
+    <section class="card">
+      <label for="mint">Solana token mint address</label>
+      <div class="row">
+        <input id="mint" type="text" spellcheck="false" placeholder="e.g. So11111111111111111111111111111111111111112" />
+        <button id="scanBtn" type="button">Scan token</button>
+      </div>
+      <div class="samples">
+        <span>Try:</span>
+        <button type="button" data-mint="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+        <button type="button" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+        <button type="button" data-mint="Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB">USDT</button>
+      </div>
+      <label class="keyLabel" for="apiKey">CoinGecko API key (optional, stays in this tab only)</label>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="Paste Analyst key for live CoinGecko data — never commit it" />
+      <p class="hint">No key? The app still reads Solana RPC live and clearly labels CoinGecko numbers as FALLBACK demo data.</p>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <div class="resultHead">
+        <div>
+          <h2 id="tokenName">Token</h2>
+          <p id="tokenMint" class="mono"></p>
+        </div>
+        <div class="scoreBox">
+          <span id="score">–</span>
+          <small>risk score / 100</small>
+        </div>
+      </div>
+      <div class="badges" id="badges"></div>
+      <div class="grid">
+        <div><span>Price (USD)</span><strong id="price">–</strong><small id="priceSource"></small></div>
+        <div><span>24h change</span><strong id="change">–</strong><small id="changeSource"></small></div>
+        <div><span>Supply</span><strong id="supply">–</strong><small>Solana RPC</small></div>
+        <div><span>Decimals</span><strong id="decimals">–</strong><small>Solana RPC</small></div>
+        <div><span>Mint authority</span><strong id="mintAuth">–</strong><small>Solana RPC</small></div>
+        <div><span>Freeze authority</span><strong id="freezeAuth">–</strong><small>Solana RPC</small></div>
+      </div>
+      <h3>Why this score</h3>
+      <ul id="reasons"></ul>
+      <p class="credit">Data by CoinGecko API · On-chain facts via Solana JSON-RPC</p>
+    </section>
+
+    <section class="card muted">
+      <h2>How it works</h2>
+      <p>CoinGecko supplies the market layer for long-tail Solana tokens. Solana RPC supplies the trust layer: whether new supply can still be minted, whether accounts can be frozen, and the live supply. LongTail Lens combines both into one pre-trade check a phone user can run in seconds.</p>
+    </section>
+  </main>
+  <script src="config.example.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
