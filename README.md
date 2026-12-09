@@ -11,6 +11,10 @@ The result is a 0–100 risk score with plain-language reasons, designed for a p
 
 Data by CoinGecko API
 
+Live demo: https://pras454.github.io/longtail-lens/
+
+Deep link example (auto-scan): https://pras454.github.io/longtail-lens/?mint=So11111111111111111111111111111111111111112
+
 ## Why this is distinct
 
 LongTail Lens is a pre-trade safety tool, not a trading dashboard. It answers one question — "can this token's supply or my account still be controlled by its issuer?" — by joining CoinGecko's market layer with Solana's mint-account layer. It is a new build for Long Tail and does not reuse any earlier hackathon entry.
