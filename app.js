@@ -1,5 +1,10 @@
 const cfg = window.LONGTAIL_CONFIG || {};
-const RPC_URL = cfg.solanaRpcUrl || "https://api.mainnet-beta.solana.com";
+// api.mainnet-beta.solana.com rejects some browser origins (403), so try a
+// CORS-friendly public endpoint first, then fall back to the official one.
+const RPC_URLS = cfg.solanaRpcUrl ? [cfg.solanaRpcUrl] : [
+  "https://solana-rpc.publicnode.com",
+  "https://api.mainnet-beta.solana.com"
+];
 
 const $ = (id) => document.getElementById(id);
 const fmtUsd = (n) => (n === null || n === undefined || Number.isNaN(n)) ? "–" : "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 8 });
@@ -13,15 +18,21 @@ const FALLBACK = {
 };
 
 async function rpc(method, params) {
-  const res = await fetch(RPC_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
-  });
-  if (!res.ok) throw new Error("Solana RPC HTTP " + res.status);
-  const json = await res.json();
-  if (json.error) throw new Error(json.error.message || "Solana RPC error");
-  return json.result;
+  let lastError = null;
+  for (const url of RPC_URLS) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+      });
+      if (!res.ok) throw new Error("Solana RPC HTTP " + res.status);
+      const json = await res.json();
+      if (json.error) throw new Error(json.error.message || "Solana RPC error");
+      return json.result;
+    } catch (e) { lastError = e; }
+  }
+  throw lastError || new Error("Solana RPC unreachable");
 }
 
 async function fetchMintFacts(mint) {
@@ -130,3 +141,7 @@ async function scan() {
 
 $("scanBtn").addEventListener("click", scan);
 document.querySelectorAll("[data-mint]").forEach((b) => b.addEventListener("click", () => { $("mint").value = b.dataset.mint; scan(); }));
+
+// Deep link: ?mint=<address> pre-fills and scans (used by the live demo link).
+const deepMint = new URLSearchParams(location.search).get("mint");
+if (deepMint) { $("mint").value = deepMint; scan(); }
